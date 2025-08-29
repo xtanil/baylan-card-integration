@@ -1,0 +1,27 @@
+# Baylan binaries & licenses (keep these out of git)
+*.exe
+*.dll
+*.pdb
+*.plic
+*.blic
+*.pfx
+*.key
+*.msi
+*.zip
+*.rar
+
+# LocalService and Baylan binaries (explicit)
+LocalService.*
+Baylan.*
+
+# VS/IDE cache
+.vs/
+bin/
+obj/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Tools folder (if you ever drop vendor archives here)
+tools/

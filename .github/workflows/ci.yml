@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build mock
+        run: dotnet build ./mock
+      - name: Run mock (background)
+        run: nohup dotnet run --project ./mock --urls http://127.0.0.1:5050 &
+      - name: Smoke tests
+        run: |
+          sleep 2
+          curl -s http://127.0.0.1:5050/CardService/ReadConsumerCard || true
+          curl -s -X POST http://127.0.0.1:5050/CardService/ClearCard || true

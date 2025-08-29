@@ -1,0 +1,8 @@
+{
+  "name": "Baylan Card Dev",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:8.0",
+  "forwardPorts": [
+    5050
+  ],
+  "postCreateCommand": "dotnet restore ./mock && dotnet build ./mock"
+}
